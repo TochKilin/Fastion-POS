@@ -8,17 +8,34 @@ import { AuthService } from '../../core/auth/auth.service';
   imports: [FormsModule],
   template: `
     <main class="login-page">
-      <div class="login-brand"><div class="brand-mark">S</div><div><strong>SOVANN</strong><small>FASHION POS</small></div></div>
+      <div class="login-brand">
+        <div class="brand-mark">S</div>
+        <div><strong>SOVANN</strong><small>FASHION POS</small></div>
+      </div>
       <form class="login-card" (ngSubmit)="submit()">
-        <div class="login-emblem">S</div><p class="eyebrow">SOVANN FASHION BOUTIQUE</p>
-        <h1>សូមស្វាគមន៍មកវិញ</h1><p class="muted">ចូលប្រើគណនីសាកល្បង ដើម្បីបន្តទៅផ្ទាំងគ្រប់គ្រង។</p>
-        <label>គណនីសាកល្បង
+        <div class="login-emblem">S</div>
+        <p class="eyebrow">SOVANN FASHION BOUTIQUE</p>
+        <h1>សូមស្វាគមន៍មកវិញ</h1>
+        <p class="muted">ចូលប្រើគណនីសាកល្បង ដើម្បីបន្តទៅផ្ទាំងគ្រប់គ្រង។</p>
+        <label
+          >គណនីសាកល្បង
           <select name="account" [(ngModel)]="name">
-            @for (user of auth.demoUsers; track user.email) { <option [value]="user.name">{{user.name}} · {{user.role}}</option> }
+            @for (user of auth.demoUsers; track user.email) {
+              <option [value]="user.name">{{ user.name }} · {{ user.role }}</option>
+            }
           </select>
         </label>
-        <label>ពាក្យសម្ងាត់ <input name="password" type="password" [(ngModel)]="password" placeholder="ទុកទទេ ឬប្រើ demo123" /></label>
-        @if (error()) { <p class="login-error">{{error()}}</p> }
+        <label
+          >ពាក្យសម្ងាត់
+          <input
+            name="password"
+            type="password"
+            [(ngModel)]="password"
+            placeholder="ទុកទទេ ឬប្រើ demo123"
+        /></label>
+        @if (error()) {
+          <p class="login-error">{{ error() }}</p>
+        }
         <button class="btn primary full login-submit" type="submit">ចូលប្រើគណនី &nbsp; →</button>
         <small class="login-note">Demo account · ពាក្យសម្ងាត់អាចទុកទទេ</small>
       </form>

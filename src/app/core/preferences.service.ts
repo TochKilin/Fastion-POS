@@ -15,6 +15,8 @@ export class PreferencesService {
 
   private read<T extends string>(key: string, fallback: T): T {
     const value = localStorage.getItem(key);
-    return value === 'km' || value === 'en' || value === 'USD' || value === 'KHR' ? value as T : fallback;
+    return value === 'km' || value === 'en' || value === 'USD' || value === 'KHR'
+      ? (value as T)
+      : fallback;
   }
 }

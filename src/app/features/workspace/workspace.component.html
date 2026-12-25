@@ -1,33 +1,1105 @@
 <div class="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark">S</div><div><strong>SOVANN</strong><small>FASHION POS</small></div></div>
-    <div class="shop-label">{{ lang()==='km' ? 'ហាងសម្លៀកបំពាក់' : 'CLOTHING STORE' }}</div>
-    <nav>@for (item of visibleNav(); track item.id) { <button class="nav-item" [class.active]="page()===item.id" (click)="goto(item.id)"><span class="nav-icon material-symbols-rounded">{{item.icon}}</span><span>{{lang()==='km'?item.label:item.en}}</span>@if(item.id==='live'){<i class="live-dot"></i>}</button> }</nav>
-    <div class="sidebar-foot"><div class="avatar">{{role().slice(0,1)}}</div><div class="user-copy"><b>{{role()}}</b><small>staff@demo.shop</small></div><button class="more-btn" title="Sign out" (click)="logout()">↪</button></div>
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div><strong>SOVANN</strong><small>FASHION POS</small></div>
+    </div>
+    <div class="shop-label">{{ lang() === 'km' ? 'ហាងសម្លៀកបំពាក់' : 'CLOTHING STORE' }}</div>
+    <nav>
+      @for (item of visibleNav(); track item.id) {
+        <button class="nav-item" [class.active]="page() === item.id" (click)="goto(item.id)">
+          <span class="nav-icon material-symbols-rounded">{{ item.icon }}</span><span>{{
+            lang() === 'km' ? item.label : item.en
+          }}</span>
+          @if (item.id === 'live') {
+            <i class="live-dot"></i>
+          }
+        </button>
+      }
+    </nav>
+    <div class="sidebar-foot">
+      <div class="avatar">{{ role().slice(0, 1) }}</div>
+      <div class="user-copy">
+        <b>{{ role() }}</b><small>staff@demo.shop</small>
+      </div>
+      <button class="more-btn" title="Sign out" (click)="logout()">↪</button>
+    </div>
   </aside>
   <main class="main-area">
-    <header class="topbar"><div class="crumb">Sovann <span>/</span> <b>{{pageTitle}}</b></div><div class="top-actions"><span class="today">◷ &nbsp;{{'2026-12-25'}}</span><button class="icon-button" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><i></i></button><div class="avatar small-avatar">S</div><select aria-label="Language" [ngModel]="lang()" (ngModelChange)="lang.set($event)"><option value="km">Khmer</option><option value="en">English</option></select></div></header>
+    <header class="topbar">
+      <div class="crumb">
+        Sovann <span>/</span> <b>{{ pageTitle }}</b>
+      </div>
+      <div class="top-actions">
+        <span class="today">◷ &nbsp;{{ '2026-12-25' }}</span
+        ><button class="icon-button" title="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          ><i></i>
+        </button>
+        <div class="avatar small-avatar">S</div>
+        <select aria-label="Language" [ngModel]="lang()" (ngModelChange)="lang.set($event)">
+          <option value="km">Khmer</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </header>
     <section class="page-wrap">
-      @if(page()==='dashboard'){
-        <div class="page-heading"><div><p class="eyebrow">{{tx('ថ្ងៃព្រហស្បតិ៍ · ២៥ ធ្នូ ២០២៦','Thursday · Dec 25, 2026')}}</p><h1>{{lang()==='km'?'សូមស្វាគមន៍ត្រឡប់មកវិញ':'Welcome back'}}</h1><p class="muted">{{lang()==='km'?'នេះជាទិដ្ឋភាពសង្ខេបនៃហាងរបស់អ្នកថ្ងៃនេះ។':'Here is what’s happening at your store today.'}}</p></div><button class="btn primary" (click)="goto('pos')">＋ {{lang()==='km'?'ការលក់ថ្មី':'New sale'}}</button></div>
-        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>{{lang()==='km'?'ការលក់ថ្ងៃនេះ':'Today’s sales'}}</span><span class="stat-icon lavender material-symbols-rounded">trending_up</span></div><b>{{money(1248.50)}}</b><small class="positive">↗ 12.8% <em>{{tx('ពីថ្ងៃម្សិលមិញ','from yesterday')}}</em></small><div class="spark"><i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:83%"></i><i style="height:66%"></i><i style="height:100%"></i></div></article><article class="stat-card"><div class="stat-top"><span>{{tx('ការបញ្ជាទិញថ្ងៃនេះ','Orders today')}}</span><span class="stat-icon blue material-symbols-rounded">receipt_long</span></div><b>48</b><small class="positive">↗ 8.2% <em>{{tx('ពីថ្ងៃម្សិលមិញ','from yesterday')}}</em></small><div class="mini-progress"><span style="width:73%"></span></div><small class="muted">{{tx('គោលដៅប្រចាំថ្ងៃ ៦៦ ការបញ្ជាទិញ','Daily goal: 66 orders')}}</small></article><article class="stat-card"><div class="stat-top"><span>{{tx('ផលិតផលស្តុកទាប','Low stock products')}}</span><span class="stat-icon amber material-symbols-rounded">inventory_2</span></div><b>06 <small class="unit">{{tx('មុខ','items')}}</small></b><small class="warning">{{tx('ត្រូវការបំពេញស្តុក','Restock required')}}</small><button class="text-link" (click)="goto('inventory')">{{tx('មើលស្តុកទាប →','View low stock →')}}</button></article><article class="stat-card"><div class="stat-top"><span>{{tx('កំពុង Live','Live now')}}</span><span class="stat-icon rose material-symbols-rounded">radio_button_checked</span></div><b>326 <small class="unit">{{tx('អ្នកមើល','viewers')}}</small></b><small class="live-indicator">{{tx('កំពុងដំណើរការ ●','Live ●')}}</small><button class="text-link" (click)="goto('live')">{{tx('គ្រប់គ្រង Live →','Manage live →')}}</button></article></div>
-        <div class="content-grid"><article class="panel sales-panel"><div class="panel-heading"><div><h2>{{tx('ទិដ្ឋភាពការលក់','Sales overview')}}</h2><p class="muted">{{tx('ប្រៀបធៀបការលក់តាមថ្ងៃ','Daily sales comparison')}}</p></div><select><option>{{tx('៧ ថ្ងៃចុងក្រោយ','Last 7 days')}}</option><option>{{tx('៣០ ថ្ងៃចុងក្រោយ','Last 30 days')}}</option></select></div><div class="chart"><div class="chart-y"><span>$1.5k</span><span>$1.0k</span><span>$500</span><span>$0</span></div><div class="chart-area"><div class="gridline"></div><div class="gridline"></div><div class="gridline"></div><svg viewBox="0 0 700 210" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6554d9" stop-opacity=".18"/><stop offset="1" stop-color="#6554d9" stop-opacity="0"/></linearGradient></defs><path d="M0 166 C50 156 65 111 116 124 S185 160 230 103 S300 126 348 77 S415 104 464 95 S520 128 568 69 S635 81 700 30 L700 210 L0 210Z" fill="url(#fill)"/><path d="M0 166 C50 156 65 111 116 124 S185 160 230 103 S300 126 348 77 S415 104 464 95 S520 128 568 69 S635 81 700 30" fill="none" stroke="#6554d9" stroke-width="3"/></svg><div class="chart-x"><span>{{tx('ចន្ទ','Mon')}}</span><span>{{tx('អង្គារ','Tue')}}</span><span>{{tx('ពុធ','Wed')}}</span><span>{{tx('ព្រហស្បតិ៍','Thu')}}</span><span>{{tx('សុក្រ','Fri')}}</span><span>{{tx('សៅរ៍','Sat')}}</span><span>{{tx('អាទិត្យ','Sun')}}</span></div></div></div></article><article class="panel"><div class="panel-heading"><div><h2>{{tx('ផលិតផលលក់ដាច់','Best sellers')}}</h2><p class="muted">{{tx('សប្តាហ៍នេះ','This week')}}</p></div><button class="dots">···</button></div>@for(p of store.products().slice(0,4);track p.id){<div class="best-row"><div class="product-thumb"><img [src]="p.image" [alt]="p.name"></div><div class="best-name"><b>{{p.name}}</b><small>{{p.category}} · {{p.liveCode}}</small></div><b>{{money(p.price)}}</b></div>}</article></div>
-        <article class="panel table-panel"><div class="panel-heading"><div><h2>{{tx('ការបញ្ជាទិញថ្មីៗ','Recent orders')}}</h2><p class="muted">{{tx('ប្រតិបត្តិការចុងក្រោយ','Latest transactions')}}</p></div><button class="text-link" (click)="goto('orders')">{{tx('មើលទាំងអស់ →','View all →')}}</button></div><div class="table-scroll"><table><thead><tr><th>{{tx('លេខបញ្ជាទិញ','Order ID')}}</th><th>{{tx('អតិថិជន','Customer')}}</th><th>{{tx('កាលបរិច្ឆេទ','Date')}}</th><th>{{tx('ចំនួនទឹកប្រាក់','Amount')}}</th><th>{{tx('ស្ថានភាព','Status')}}</th><th>{{tx('ឆានែល','Channel')}}</th></tr></thead><tbody>@for(o of store.orders().slice(0,5);track o.id){<tr><td class="strong">{{o.id}}</td><td>{{o.customer}}</td><td>{{o.date}}</td><td class="strong">{{money(o.total)}}</td><td><span class="badge" [class]="'badge '+o.status.toLowerCase()">{{o.status}}</span></td><td>{{o.channel}}</td></tr>}</tbody></table></div></article>
+      @if (page() === 'dashboard') {
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">{{ tx('ថ្ងៃព្រហស្បតិ៍ · ២៥ ធ្នូ ២០២៦', 'Thursday · Dec 25, 2026') }}</p>
+            <h1>{{ lang() === 'km' ? 'សូមស្វាគមន៍ត្រឡប់មកវិញ' : 'Welcome back' }}</h1>
+            <p class="muted">
+              {{
+                lang() === 'km'
+                  ? 'នេះជាទិដ្ឋភាពសង្ខេបនៃហាងរបស់អ្នកថ្ងៃនេះ។'
+                  : 'Here is what’s happening at your store today.'
+              }}
+            </p>
+          </div>
+          <button class="btn primary" (click)="goto('pos')">
+            ＋ {{ lang() === 'km' ? 'ការលក់ថ្មី' : 'New sale' }}
+          </button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>{{ lang() === 'km' ? 'ការលក់ថ្ងៃនេះ' : 'Today’s sales' }}</span><span
+                class="stat-icon lavender material-symbols-rounded"
+                >trending_up</span
+              >
+            </div>
+            <b>{{ money(1248.5) }}</b><small class="positive"
+              >↗ 12.8% <em>{{ tx('ពីថ្ងៃម្សិលមិញ', 'from yesterday') }}</em></small
+            >
+            <div class="spark">
+              <i style="height: 38%"></i><i style="height: 55%"></i><i style="height: 46%"></i
+              ><i style="height: 70%"></i><i style="height: 50%"></i><i style="height: 83%"></i
+              ><i style="height: 66%"></i><i style="height: 100%"></i>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>{{ tx('ការបញ្ជាទិញថ្ងៃនេះ', 'Orders today') }}</span><span
+                class="stat-icon blue material-symbols-rounded"
+                >receipt_long</span
+              >
+            </div>
+            <b>48</b
+            ><small class="positive"
+              >↗ 8.2% <em>{{ tx('ពីថ្ងៃម្សិលមិញ', 'from yesterday') }}</em></small
+            >
+            <div class="mini-progress"><span style="width: 73%"></span></div>
+            <small class="muted">{{
+              tx('គោលដៅប្រចាំថ្ងៃ ៦៦ ការបញ្ជាទិញ', 'Daily goal: 66 orders')
+            }}</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>{{ tx('ផលិតផលស្តុកទាប', 'Low stock products') }}</span><span
+                class="stat-icon amber material-symbols-rounded"
+                >inventory_2</span
+              >
+            </div>
+            <b
+              >06 <small class="unit">{{ tx('មុខ', 'items') }}</small></b
+            ><small class="warning">{{ tx('ត្រូវការបំពេញស្តុក', 'Restock required') }}</small
+            ><button class="text-link" (click)="goto('inventory')">
+              {{ tx('មើលស្តុកទាប →', 'View low stock →') }}
+            </button>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>{{ tx('កំពុង Live', 'Live now') }}</span><span
+                class="stat-icon rose material-symbols-rounded"
+                >radio_button_checked</span
+              >
+            </div>
+            <b
+              >326 <small class="unit">{{ tx('អ្នកមើល', 'viewers') }}</small></b
+            ><small class="live-indicator">{{ tx('កំពុងដំណើរការ ●', 'Live ●') }}</small
+            ><button class="text-link" (click)="goto('live')">
+              {{ tx('គ្រប់គ្រង Live →', 'Manage live →') }}
+            </button>
+          </article>
+        </div>
+        <div class="content-grid">
+          <article class="panel sales-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>{{ tx('ទិដ្ឋភាពការលក់', 'Sales overview') }}</h2>
+                <p class="muted">{{ tx('ប្រៀបធៀបការលក់តាមថ្ងៃ', 'Daily sales comparison') }}</p>
+              </div>
+              <select>
+                <option>{{ tx('៧ ថ្ងៃចុងក្រោយ', 'Last 7 days') }}</option>
+                <option>{{ tx('៣០ ថ្ងៃចុងក្រោយ', 'Last 30 days') }}</option>
+              </select>
+            </div>
+            <div class="chart">
+              <div class="chart-y">
+                <span>$1.5k</span><span>$1.0k</span><span>$500</span><span>$0</span>
+              </div>
+              <div class="chart-area">
+                <div class="gridline"></div>
+                <div class="gridline"></div>
+                <div class="gridline"></div>
+                <svg viewBox="0 0 700 210" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#6554d9" stop-opacity=".18" />
+                      <stop offset="1" stop-color="#6554d9" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 166 C50 156 65 111 116 124 S185 160 230 103 S300 126 348 77 S415 104 464 95 S520 128 568 69 S635 81 700 30 L700 210 L0 210Z"
+                    fill="url(#fill)"
+                  />
+                  <path
+                    d="M0 166 C50 156 65 111 116 124 S185 160 230 103 S300 126 348 77 S415 104 464 95 S520 128 568 69 S635 81 700 30"
+                    fill="none"
+                    stroke="#6554d9"
+                    stroke-width="3"
+                  />
+                </svg>
+                <div class="chart-x">
+                  <span>{{ tx('ចន្ទ', 'Mon') }}</span><span>{{ tx('អង្គារ', 'Tue') }}</span
+                  ><span>{{ tx('ពុធ', 'Wed') }}</span
+                  ><span>{{ tx('ព្រហស្បតិ៍', 'Thu') }}</span
+                  ><span>{{ tx('សុក្រ', 'Fri') }}</span
+                  ><span>{{ tx('សៅរ៍', 'Sat') }}</span
+                  ><span>{{ tx('អាទិត្យ', 'Sun') }}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>{{ tx('ផលិតផលលក់ដាច់', 'Best sellers') }}</h2>
+                <p class="muted">{{ tx('សប្តាហ៍នេះ', 'This week') }}</p>
+              </div>
+              <button class="dots">···</button>
+            </div>
+            @for (p of store.products().slice(0, 4); track p.id) {
+              <div class="best-row">
+                <div class="product-thumb"><img [src]="p.image" [alt]="p.name" /></div>
+                <div class="best-name">
+                  <b>{{ p.name }}</b><small>{{ p.category }} · {{ p.liveCode }}</small>
+                </div>
+                <b>{{ money(p.price) }}</b>
+              </div>
+            }
+          </article>
+        </div>
+        <article class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>{{ tx('ការបញ្ជាទិញថ្មីៗ', 'Recent orders') }}</h2>
+              <p class="muted">{{ tx('ប្រតិបត្តិការចុងក្រោយ', 'Latest transactions') }}</p>
+            </div>
+            <button class="text-link" (click)="goto('orders')">
+              {{ tx('មើលទាំងអស់ →', 'View all →') }}
+            </button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{{ tx('លេខបញ្ជាទិញ', 'Order ID') }}</th>
+                  <th>{{ tx('អតិថិជន', 'Customer') }}</th>
+                  <th>{{ tx('កាលបរិច្ឆេទ', 'Date') }}</th>
+                  <th>{{ tx('ចំនួនទឹកប្រាក់', 'Amount') }}</th>
+                  <th>{{ tx('ស្ថានភាព', 'Status') }}</th>
+                  <th>{{ tx('ឆានែល', 'Channel') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (o of store.orders().slice(0, 5); track o.id) {
+                  <tr>
+                    <td class="strong">{{ o.id }}</td>
+                    <td>{{ o.customer }}</td>
+                    <td>{{ o.date }}</td>
+                    <td class="strong">{{ money(o.total) }}</td>
+                    <td>
+                      <span class="badge" [class]="'badge ' + o.status.toLowerCase()">{{
+                        o.status
+                      }}</span>
+                    </td>
+                    <td>{{ o.channel }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </article>
       }
-      @if(page()==='pos'){
-        <div class="page-heading"><div><h1>{{tx('ម៉ាស៊ីនគិតលុយ','Point of sale')}}</h1><p class="muted">{{tx('ស្វែងរកផលិតផល និងបង្កើតការលក់ថ្មី','Search products and create a new sale')}}</p></div><div class="segmented"><button [class.selected]="currency()==='USD'" (click)="currency.set('USD')">USD</button><button [class.selected]="currency()==='KHR'" (click)="currency.set('KHR')">KHR</button></div></div><div class="pos-layout"><section class="panel pos-products"><div class="search"><span>⌕</span><input [placeholder]="tx('ស្វែងរកឈ្មោះ, SKU ឬ barcode...','Search name, SKU or barcode...')" [ngModel]="query()" (ngModelChange)="query.set($event)"></div><div class="category-pills"><button class="chosen">{{tx('ទាំងអស់','All')}}</button><button>{{tx('អាវ','Tops')}}</button><button>{{tx('ខោ','Bottoms')}}</button><button>{{tx('រ៉ូប','Dresses')}}</button><button>{{tx('អាវក្រៅ','Outerwear')}}</button></div><div class="pos-grid">@for(p of filteredProducts();track p.id){<button class="pos-product" (click)="add(p.id)"><div class="pos-image"><img [src]="p.image" [alt]="p.name"><span>{{p.liveCode}}</span></div><b>{{p.name}}</b><small>{{p.sku}} · {{tx('ស្តុក','Stock')}} {{p.stock-p.reserved}}</small><strong>{{money(p.price)}}</strong></button>}</div></section><aside class="panel cart-panel"><div class="cart-title"><div><h2>{{tx('កន្ត្រកលក់','Cart')}}</h2><small>{{cart().length}} {{tx('មុខទំនិញ','items')}}</small></div><button class="text-link" (click)="cart.set([])">{{tx('សម្អាត','Clear')}}</button></div>@if(cartRows().length===0){<div class="empty-cart"><span>▣</span><b>{{tx('កន្ត្រកទទេ','Cart is empty')}}</b><small>{{tx('ចុចលើផលិតផលដើម្បីបន្ថែម','Select a product to add it')}}</small></div>}@else{@for(row of cartRows();track row.id){<div class="cart-row"><div class="cart-mini"><img [src]="row.image"></div><div class="cart-detail"><b>{{row.name}}</b><small>{{money(row.price)}}</small><div class="qty"><button (click)="changeQty(row.id,-1)">−</button><span>{{row.qty}}</span><button (click)="changeQty(row.id,1)">+</button></div></div><strong>{{money(row.price*row.qty)}}</strong></div>}}<div class="cart-summary"><label>{{tx('សរុបរង','Subtotal')}} <b>{{money(subtotal())}}</b></label><label>{{tx('បញ្ចុះតម្លៃ','Discount')}} <input type="number" min="0" class="discount-input" [ngModel]="discount()" (ngModelChange)="discount.set(+$event)"></label><label class="total-line">{{tx('សរុប','Total')}} <b>{{money(total())}}</b></label><label>{{tx('ទទួលប្រាក់','Cash received')}} <input type="number" min="0" class="discount-input" [ngModel]="tendered()" (ngModelChange)="tendered.set(+$event)"></label><label class="change-line">{{tx('ប្រាក់អាប់','Change')}} <b>{{money(Math.max(0,tendered()-total()))}}</b></label></div><button class="btn primary full" [disabled]="!cart().length" (click)="checkout('Cash')">{{tx('សាច់ប្រាក់ · បោះពុម្ពបង្កាន់ដៃ','Cash · Print receipt')}}</button><button class="btn outline full" [disabled]="!cart().length" (click)="checkout('KHQR')">▦ {{tx('KHQR (សាកល្បង)','KHQR (mock)')}}</button><button class="btn ghost full" [disabled]="!cart().length" (click)="checkout('Bank transfer')">{{tx('ផ្ទេរប្រាក់','Bank transfer')}}</button><button class="text-link full" (click)="print()">{{tx('បោះពុម្ពវិក្កយបត្រ 80mm','Print 80mm receipt')}}</button></aside></div>
+      @if (page() === 'pos') {
+        <div class="page-heading">
+          <div>
+            <h1>{{ tx('ម៉ាស៊ីនគិតលុយ', 'Point of sale') }}</h1>
+            <p class="muted">
+              {{ tx('ស្វែងរកផលិតផល និងបង្កើតការលក់ថ្មី', 'Search products and create a new sale') }}
+            </p>
+          </div>
+          <div class="segmented">
+            <button [class.selected]="currency() === 'USD'" (click)="currency.set('USD')">
+              USD</button
+            ><button [class.selected]="currency() === 'KHR'" (click)="currency.set('KHR')">
+              KHR
+            </button>
+          </div>
+        </div>
+        <div class="pos-layout">
+          <section class="panel pos-products">
+            <div class="search">
+              <span>⌕</span
+              ><input
+                [placeholder]="tx('ស្វែងរកឈ្មោះ, SKU ឬ barcode...', 'Search name, SKU or barcode...')"
+                [ngModel]="query()"
+                (ngModelChange)="query.set($event)"
+              />
+            </div>
+            <div class="category-pills">
+              <button class="chosen">{{ tx('ទាំងអស់', 'All') }}</button><button>
+                {{ tx('អាវ', 'Tops') }}</button
+              ><button>{{ tx('ខោ', 'Bottoms') }}</button><button>{{ tx('រ៉ូប', 'Dresses') }}</button
+              ><button>{{ tx('អាវក្រៅ', 'Outerwear') }}</button>
+            </div>
+            <div class="pos-grid">
+              @for (p of filteredProducts(); track p.id) {
+                <button class="pos-product" (click)="add(p.id)">
+                  <div class="pos-image">
+                    <img [src]="p.image" [alt]="p.name" /><span>{{ p.liveCode }}</span>
+                  </div>
+                  <b>{{ p.name }}</b><small
+                    >{{ p.sku }} · {{ tx('ស្តុក', 'Stock') }} {{ p.stock - p.reserved }}</small
+                  ><strong>{{ money(p.price) }}</strong>
+                </button>
+              }
+            </div>
+          </section>
+          <aside class="panel cart-panel">
+            <div class="cart-title">
+              <div>
+                <h2>{{ tx('កន្ត្រកលក់', 'Cart') }}</h2>
+                <small>{{ cart().length }} {{ tx('មុខទំនិញ', 'items') }}</small>
+              </div>
+              <button class="text-link" (click)="cart.set([])">{{ tx('សម្អាត', 'Clear') }}</button>
+            </div>
+            @if (cartRows().length === 0) {
+              <div class="empty-cart">
+                <span>▣</span><b>{{ tx('កន្ត្រកទទេ', 'Cart is empty') }}</b
+                ><small>{{ tx('ចុចលើផលិតផលដើម្បីបន្ថែម', 'Select a product to add it') }}</small>
+              </div>
+            } @else {
+              @for (row of cartRows(); track row.id) {
+                <div class="cart-row">
+                  <div class="cart-mini"><img [src]="row.image" /></div>
+                  <div class="cart-detail">
+                    <b>{{ row.name }}</b><small>{{ money(row.price) }}</small>
+                    <div class="qty">
+                      <button (click)="changeQty(row.id, -1)">−</button><span>{{ row.qty }}</span
+                      ><button (click)="changeQty(row.id, 1)">+</button>
+                    </div>
+                  </div>
+                  <strong>{{ money(row.price * row.qty) }}</strong>
+                </div>
+              }
+            }
+            <div class="cart-summary">
+              <label
+                >{{ tx('សរុបរង', 'Subtotal') }} <b>{{ money(subtotal()) }}</b></label
+              ><label
+                >{{ tx('បញ្ចុះតម្លៃ', 'Discount') }}
+                <input
+                  type="number"
+                  min="0"
+                  class="discount-input"
+                  [ngModel]="discount()"
+                  (ngModelChange)="discount.set(+$event)" /></label
+              ><label class="total-line"
+                >{{ tx('សរុប', 'Total') }} <b>{{ money(total()) }}</b></label
+              ><label
+                >{{ tx('ទទួលប្រាក់', 'Cash received') }}
+                <input
+                  type="number"
+                  min="0"
+                  class="discount-input"
+                  [ngModel]="tendered()"
+                  (ngModelChange)="tendered.set(+$event)" /></label
+              ><label class="change-line"
+                >{{ tx('ប្រាក់អាប់', 'Change') }}
+                <b>{{ money(Math.max(0, tendered() - total())) }}</b></label
+              >
+            </div>
+            <button class="btn primary full" [disabled]="!cart().length" (click)="checkout('Cash')">
+              {{ tx('សាច់ប្រាក់ · បោះពុម្ពបង្កាន់ដៃ', 'Cash · Print receipt') }}</button><button
+              class="btn outline full"
+              [disabled]="!cart().length"
+              (click)="checkout('KHQR')"
+            >
+              ▦ {{ tx('KHQR (សាកល្បង)', 'KHQR (mock)') }}</button
+            ><button
+              class="btn ghost full"
+              [disabled]="!cart().length"
+              (click)="checkout('Bank transfer')"
+            >
+              {{ tx('ផ្ទេរប្រាក់', 'Bank transfer') }}</button
+            ><button class="text-link full" (click)="print()">
+              {{ tx('បោះពុម្ពវិក្កយបត្រ 80mm', 'Print 80mm receipt') }}
+            </button>
+          </aside>
+        </div>
       }
-      @if(page()==='live'){
-        <div class="page-heading"><div><h1>{{tx('ការបញ្ជាទិញ Facebook Live','Facebook Live orders')}}</h1><p class="muted">{{tx('ការផ្សាយសាកល្បង និងការកក់ស្តុកតាមមតិយោបល់','Simulated stream and comment reservations')}}</p></div><span class="live-status"><i></i> {{isLive()?'LIVE NOW':'PAUSED'}}</span></div><div class="live-layout"><div class="panel video-panel"><div class="video-screen"><div class="video-orb">S</div><span class="video-live">● LIVE</span><span class="viewer-count">◉ 326</span><div class="video-caption">SOVANN FASHION · NEW ARRIVALS</div></div><div class="video-controls"><button class="btn primary" (click)="isLive.set(!isLive())">{{isLive() ? tx('Ⅱ ផ្អាកការផ្សាយ','Ⅱ Pause stream') : tx('▶ បន្តការផ្សាយ','▶ Resume stream')}}</button><label>{{tx('ល្បឿន','Speed')}} <select [ngModel]="speed()" (ngModelChange)="speed.set(+$event)"><option [ngValue]="1">1×</option><option [ngValue]="2">2×</option><option [ngValue]="4">4×</option></select></label><button class="btn outline" (click)="store.sessions.update(s=>s.map((x,i)=>i===0?{...x,status:isLive()?'Paused':'Live'}:x))">{{tx('បញ្ចប់ Live','End live')}}</button></div><div class="panel-heading live-subhead"><div><h2>{{tx('មតិយោបល់ចូលថ្មី','Recent comments')}}</h2><p class="muted">{{tx('សាកល្បងបញ្ចូល: A01 M 2 · A02 black L','Try: A01 M 2 · A02 black L')}}</p></div><span class="badge pending">{{store.sessionComments().length}} comments</span></div><div class="comment-stream">@for(c of store.sessionComments().slice(-5).reverse();track $index){<div class="comment"><div class="avatar comment-avatar">{{c.slice(0,1)}}</div><div><b>{{['Srey Mom','Dara Shop','Chantha P.','Sokha N.','Malis'][ $index%5 ]}}</b><small>{{c}}</small></div><button class="mini-action" (click)="parse(c)">{{tx('បង្កើត order','Create order')}}</button></div>}</div><div class="manual-input"><input [placeholder]="tx('បញ្ចូលមតិយោបល់ដោយដៃ...','Enter a comment manually...')" [ngModel]="liveInput()" (ngModelChange)="liveInput.set($event)" (keyup.enter)="parse()"><button class="btn primary" (click)="parse()">{{tx('ពិនិត្យ & កក់','Review and reserve')}}</button></div></div><aside class="panel review-panel"><div class="panel-heading"><div><h2>{{tx('ត្រូវការពិនិត្យ','Needs review')}}</h2><p class="muted">{{tx('មតិយោបល់មិនច្បាស់','Unclear comments')}}</p></div><span class="review-count">{{store.reviews().length}}</span></div>@for(r of store.reviews();track r.id){<div class="review-item"><b>{{r.comment}}</b><small>{{r.reason}}</small><div><button class="mini-action" (click)="liveInput.set(r.comment)">{{tx('កែសម្រួល','Edit')}}</button><button class="text-link" (click)="store.reviews.update(x=>x.filter(i=>i.id!==r.id))">{{tx('លុប','Remove')}}</button></div></div>}<div class="reservation-box"><span>◷</span><div><b>{{tx('ការកក់ផុតកំណត់','Reservation expiry')}}</b><small>{{tx('ការកក់មិនទាន់បង់ប្រាក់នឹងត្រូវដោះលែងក្រោយ ៣០ នាទី។','Unpaid reservations release after 30 minutes.')}}</small></div><select><option>{{tx('៣០ នាទី','30 minutes')}}</option><option>{{tx('៦០ នាទី','60 minutes')}}</option><option>{{tx('១២០ នាទី','120 minutes')}}</option></select></div><h3 class="session-label">{{tx('វគ្គ Live','Live sessions')}}</h3>@for(s of store.sessions();track s.id){<div class="session-row"><div><b>{{s.title}}</b><small>{{s.viewers}} viewers · {{s.orders}} orders</small></div><span class="badge" [class]="'badge '+s.status.toLowerCase()">{{s.status}}</span></div>}</aside></div>
+      @if (page() === 'live') {
+        <div class="page-heading">
+          <div>
+            <h1>{{ tx('ការបញ្ជាទិញ Facebook Live', 'Facebook Live orders') }}</h1>
+            <p class="muted">
+              {{
+                tx('ការផ្សាយសាកល្បង និងការកក់ស្តុកតាមមតិយោបល់', 'Simulated stream and comment reservations')
+              }}
+            </p>
+          </div>
+          <span class="live-status"><i></i> {{ isLive() ? 'LIVE NOW' : 'PAUSED' }}</span>
+        </div>
+        <div class="live-layout">
+          <div class="panel video-panel">
+            <div class="video-screen">
+              <div class="video-orb">S</div>
+              <span class="video-live">● LIVE</span><span class="viewer-count">◉ 326</span>
+              <div class="video-caption">SOVANN FASHION · NEW ARRIVALS</div>
+            </div>
+            <div class="video-controls">
+              <button class="btn primary" (click)="isLive.set(!isLive())">
+                {{
+                  isLive()
+                    ? tx('Ⅱ ផ្អាកការផ្សាយ', 'Ⅱ Pause stream')
+                    : tx('▶ បន្តការផ្សាយ', '▶ Resume stream')
+                }}</button><label
+                >{{ tx('ល្បឿន', 'Speed') }}
+                <select [ngModel]="speed()" (ngModelChange)="speed.set(+$event)">
+                  <option [ngValue]="1">1×</option>
+                  <option [ngValue]="2">2×</option>
+                  <option [ngValue]="4">4×</option>
+                </select></label
+              ><button
+                class="btn outline"
+                (click)="store.setLiveSessionStatus(isLive() ? 'Paused' : 'Live')"
+              >
+                {{ tx('បញ្ចប់ Live', 'End live') }}
+              </button>
+            </div>
+            <div class="panel-heading live-subhead">
+              <div>
+                <h2>{{ tx('មតិយោបល់ចូលថ្មី', 'Recent comments') }}</h2>
+                <p class="muted">
+                  {{ tx('សាកល្បងបញ្ចូល: A01 M 2 · A02 black L', 'Try: A01 M 2 · A02 black L') }}
+                </p>
+              </div>
+              <span class="badge pending">{{ store.sessionComments().length }} comments</span>
+            </div>
+            <div class="comment-stream">
+              @for (c of store.sessionComments().slice(-5).reverse(); track $index) {
+                <div class="comment">
+                  <div class="avatar comment-avatar">{{ c.slice(0, 1) }}</div>
+                  <div>
+                    <b>{{
+                      ['Srey Mom', 'Dara Shop', 'Chantha P.', 'Sokha N.', 'Malis'][$index % 5]
+                    }}</b><small>{{ c }}</small>
+                  </div>
+                  <button class="mini-action" (click)="parse(c)">
+                    {{ tx('បង្កើត order', 'Create order') }}
+                  </button>
+                </div>
+              }
+            </div>
+            <div class="manual-input">
+              <input
+                [placeholder]="tx('បញ្ចូលមតិយោបល់ដោយដៃ...', 'Enter a comment manually...')"
+                [ngModel]="liveInput()"
+                (ngModelChange)="liveInput.set($event)"
+                (keyup.enter)="parse()"
+              /><button class="btn primary" (click)="parse()">
+                {{ tx('ពិនិត្យ & កក់', 'Review and reserve') }}
+              </button>
+            </div>
+          </div>
+          <aside class="panel review-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>{{ tx('ត្រូវការពិនិត្យ', 'Needs review') }}</h2>
+                <p class="muted">{{ tx('មតិយោបល់មិនច្បាស់', 'Unclear comments') }}</p>
+              </div>
+              <span class="review-count">{{ store.reviews().length }}</span>
+            </div>
+            @for (r of store.reviews(); track r.id) {
+              <div class="review-item">
+                <b>{{ r.comment }}</b><small>{{ r.reason }}</small>
+                <div>
+                  <button class="mini-action" (click)="liveInput.set(r.comment)">
+                    {{ tx('កែសម្រួល', 'Edit') }}</button><button
+                    class="text-link"
+                    (click)="store.removeReview(r.id)"
+                  >
+                    {{ tx('លុប', 'Remove') }}
+                  </button>
+                </div>
+              </div>
+            }
+            <div class="reservation-box">
+              <span>◷</span>
+              <div>
+                <b>{{ tx('ការកក់ផុតកំណត់', 'Reservation expiry') }}</b><small>{{
+                  tx(
+                    'ការកក់មិនទាន់បង់ប្រាក់នឹងត្រូវដោះលែងក្រោយ ៣០ នាទី។',
+                    'Unpaid reservations release after 30 minutes.'
+                  )
+                }}</small>
+              </div>
+              <select>
+                <option>{{ tx('៣០ នាទី', '30 minutes') }}</option>
+                <option>{{ tx('៦០ នាទី', '60 minutes') }}</option>
+                <option>{{ tx('១២០ នាទី', '120 minutes') }}</option>
+              </select>
+            </div>
+            <h3 class="session-label">{{ tx('វគ្គ Live', 'Live sessions') }}</h3>
+            @for (s of store.sessions(); track s.id) {
+              <div class="session-row">
+                <div>
+                  <b>{{ s.title }}</b><small>{{ s.viewers }} viewers · {{ s.orders }} orders</small>
+                </div>
+                <span class="badge" [class]="'badge ' + s.status.toLowerCase()">{{
+                  s.status
+                }}</span>
+              </div>
+            }
+          </aside>
+        </div>
       }
-      @if(page()==='orders'){@let all=store.orders();<div class="page-heading"><div><h1>{{tx('ការបញ្ជាទិញ','Orders')}}</h1><p class="muted">{{tx('គ្រប់គ្រងការលក់ POS និង Facebook Live','Manage POS and Facebook Live sales')}}</p></div><button class="btn primary" (click)="goto('pos')">{{tx('＋ បង្កើតការលក់','＋ New sale')}}</button></div><div class="panel table-panel"><div class="toolbar"><div class="search compact"><span>⌕</span><input [placeholder]="tx('ស្វែងរកការបញ្ជាទិញ...','Search orders...')"></div><select><option>{{tx('ស្ថានភាពទាំងអស់','All statuses')}}</option><option>Pending</option><option>Paid</option><option>Packed</option></select><select><option>{{tx('ឆានែលទាំងអស់','All channels')}}</option><option>POS</option><option>Facebook Live</option></select></div><div class="table-scroll"><table><thead><tr><th>{{tx('លេខបញ្ជាទិញ','Order ID')}}</th><th>{{tx('អតិថិជន','Customer')}}</th><th>{{tx('ថ្ងៃ','Day')}}</th><th>{{tx('ចំនួន','Quantity')}}</th><th>{{tx('ការទូទាត់','Payment')}}</th><th>{{tx('ឆានែល','Channel')}}</th><th>{{tx('ស្ថានភាព / សកម្មភាព','Status / actions')}}</th></tr></thead><tbody>@for(o of all;track o.id){<tr><td class="strong">{{o.id}}</td><td>{{o.customer}}</td><td>{{o.date}}</td><td class="strong">{{money(o.total)}}</td><td>{{o.method}}</td><td>{{o.channel}}</td><td><select [ngModel]="o.status" (ngModelChange)="store.setOrderStatus(o.id,$event)"><option>Pending</option><option>Confirmed</option><option>Paid</option><option>Packed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option><option>Returned</option></select></td></tr>}</tbody></table></div></div>}
-      @if(page()==='products'){@let ps=filteredProducts();<div class="page-heading"><div><h1>{{tx('ផលិតផល','Products')}}</h1><p class="muted">{{tx('គ្រប់គ្រងកាតាឡុក ស្តុក និងតម្លៃ','Manage catalog, stock and prices')}}</p></div><button class="btn primary" (click)="addProduct()">{{tx('＋ បន្ថែមផលិតផល','＋ Add product')}}</button></div><div class="panel table-panel"><div class="toolbar"><div class="search compact"><span>⌕</span><input [placeholder]="tx('ស្វែងរកផលិតផល...','Search products...')" [ngModel]="query()" (ngModelChange)="query.set($event)"></div><select><option>{{tx('គ្រប់ប្រភេទ','All categories')}}</option><option>Tops</option><option>Bottoms</option></select></div><div class="table-scroll"><table><thead><tr><th>{{tx('ផលិតផល','Products')}}</th><th>SKU / Barcode</th><th>Live code</th><th>{{tx('ប្រភេទ','Category')}}</th><th>Variants</th><th>{{tx('ដើមទុន','Cost')}}</th><th>{{tx('តម្លៃលក់','Price')}}</th><th>{{tx('ស្តុក / កក់','Stock / reserved')}}</th></tr></thead><tbody>@for(p of ps;track p.id){<tr><td><div class="table-product"><img [src]="p.image"><b>{{p.name}}</b></div></td><td>{{p.sku}}<small class="block">{{p.barcode}}</small></td><td><span class="code-tag">{{p.liveCode}}</span></td><td>{{p.category}}</td><td>{{p.variants.length}} sizes/colors</td><td>{{money(p.cost)}}</td><td class="strong">{{money(p.price)}}</td><td>{{p.stock}} / <span class="reserved">{{p.reserved}} reserved</span></td></tr>}</tbody></table></div></div>}
-      @if(page()==='inventory'){@let low=store.products().filter(p=>p.stock-p.reserved<10);<div class="page-heading"><div><h1>{{tx('សារពើភណ្ឌ','Inventory')}}</h1><p class="muted">{{tx('ស្តុកមានស្រាប់ ការកក់ និងប្រវត្តិចលនា','Available stock, reservations and movement history')}}</p></div><button class="btn primary" (click)="store.adjustStock(store.products()[0].id,10);flash('បានបញ្ចូលស្តុក 10 ឯកតា')">{{tx('＋ បញ្ចូលស្តុក','＋ Stock in')}}</button></div><div class="stats-grid inventory-stats"><article class="stat-card"><div class="stat-top"><span>{{tx('ផលិតផលសរុប','Total products')}}</span><span class="stat-icon lavender">▦</span></div><b>{{store.products().length}}</b><small>{{tx('មុខផលិតផល','products')}}</small></article><article class="stat-card"><div class="stat-top"><span>{{tx('ឯកតាស្តុកសរុប','Total stock units')}}</span><span class="stat-icon blue material-symbols-rounded">inventory_2</span></div><b>{{store.products().reduce((s,p)=>s+p.stock,0)}}</b><small>{{tx('ឯកតា','units')}}</small></article><article class="stat-card"><div class="stat-top"><span>{{tx('បានកក់','Reserved')}}</span><span class="stat-icon amber">◷</span></div><b>{{store.products().reduce((s,p)=>s+p.reserved,0)}}</b><small>{{tx('ឯកតារង់ចាំបង់','Units awaiting payment')}}</small></article><article class="stat-card"><div class="stat-top"><span>{{tx('ស្តុកទាប','Low stock')}}</span><span class="stat-icon rose">!</span></div><b>{{low.length}}</b><small class="warning">{{tx('តិចជាង ១០ ឯកតា','Below 10 units')}}</small></article></div><div class="content-grid"><article class="panel"><div class="panel-heading"><h2>{{tx('ការព្រមានស្តុកទាប','Low stock alerts')}}</h2><span class="badge returned">{{low.length}} items</span></div>@for(p of low.slice(0,8);track p.id){<div class="stock-row"><span class="stock-thumb"><img [src]="p.image"></span><div><b>{{p.name}}</b><small>{{p.sku}} · {{p.stock-p.reserved}} available</small></div><button class="mini-action" (click)="store.adjustStock(p.id,10)">{{tx('បញ្ចូល +10','Add +10')}}</button></div>}</article><article class="panel"><div class="panel-heading"><h2>{{tx('ចលនាចុងក្រោយ','Recent movements')}}</h2></div>@for(m of store.movements().slice(0,8);track m.id){<div class="movement-row"><span class="movement-sign" [class.in]="m.qty>0">{{m.qty>0?'+':''}}{{m.qty}}</span><div><b>{{m.product}}</b><small>{{m.note}} · {{m.date}}</small></div><span>{{m.type}}</span></div>}</article></div>}
-      @if(page()==='customers'){@let cs=store.customers();<div class="page-heading"><div><h1>{{tx('អតិថិជន','Customer')}}</h1><p class="muted">{{tx('បញ្ជីអតិថិជន និងប្រវត្តិការបញ្ជាទិញ','Customer list and order history')}}</p></div><button class="btn primary" (click)="store.customers.update(c=>[{id:'CUS-'+Date.now(),name:'អតិថិជនថ្មី',phone:'012 000 000',address:'Phnom Penh',orders:0,blacklisted:false},...c]);flash('បានបន្ថែមអតិថិជន')">{{tx('＋ អតិថិជនថ្មី','＋ New customer')}}</button></div><div class="panel table-panel"><div class="toolbar"><div class="search compact"><span>⌕</span><input [placeholder]="tx('ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទ','Search name or phone')"></div><select><option>{{tx('អតិថិជនទាំងអស់','All customers')}}</option><option>Blacklist</option></select></div><div class="table-scroll"><table><thead><tr><th>{{tx('អតិថិជន','Customer')}}</th><th>{{tx('លេខទូរស័ព្ទ','Phone number')}}</th><th>{{tx('អាសយដ្ឋាន','Address')}}</th><th>{{tx('ការបញ្ជាទិញ','Orders')}}</th><th>{{tx('ចំណាយសរុប','Total spent')}}</th><th>{{tx('ស្ថានភាព','Status')}}</th><th>{{tx('សកម្មភាព','Actions')}}</th></tr></thead><tbody>@for(c of cs;track c.id){<tr><td><div class="customer-cell"><span class="avatar customer-avatar">{{c.name.slice(0,1)}}</span><div><b>{{c.name}}</b><small>{{c.id}}</small></div></div></td><td>{{c.phone}}</td><td>{{c.address}}</td><td>{{c.orders}}</td><td class="strong">{{money(c.orders*26.5)}}</td><td><span class="badge" [class.returned]="c.blacklisted" [class.paid]="!c.blacklisted">{{c.blacklisted?'Blocked':'Active'}}</span></td><td><button class="text-link" (click)="store.customers.update(all=>all.map(x=>x.id===c.id?{...x,blacklisted:!x.blacklisted}:x))">{{c.blacklisted?'ដោះប្លុក':'ប្លុក'}}</button></td></tr>}</tbody></table></div></div>}
-      @if(page()==='delivery'){@let deliveries=store.orders().filter(o=>o.channel==='Facebook Live');<div class="page-heading"><div><h1>{{tx('ការដឹកជញ្ជូន','Delivery')}}</h1><p class="muted">{{tx('រៀបចំ parcel, courier, COD និងលេខតាមដាន','Manage parcels, courier, COD and tracking')}}</p></div><button class="btn primary" (click)="store.orders.update(all=>all.map(o=>o.status==='Paid'?{...o,status:'Packed'}:o));flash('បានរៀបចំ packing slips')">{{tx('▤ បង្កើត packing slips','▤ Create packing slips')}}</button></div><div class="stats-grid"><article class="stat-card"><span>{{tx('ត្រូវវេចខ្ចប់','To pack')}}</span><b>12</b><small>parcel</small></article><article class="stat-card"><span>{{tx('កំពុងដឹក','In transit')}}</span><b>08</b><small>parcel</small></article><article class="stat-card"><span>{{tx('COD រង់ចាំ','COD pending')}}</span><b>{{money(386.50)}}</b><small>{{tx('ការប្រមូលប្រាក់','Collections')}}</small></article><article class="stat-card"><span>{{tx('បានដឹកថ្ងៃនេះ','Delivered today')}}</span><b>16</b><small class="positive">{{tx('ជោគជ័យ','Successful')}}</small></article></div><div class="panel table-panel"><div class="panel-heading"><h2>{{tx('កញ្ចប់ និង COD','Parcels and COD')}}</h2><select><option>{{tx('Courier ទាំងអស់','All couriers')}}</option><option>J&T Express</option><option>VET Express</option><option>Grab</option></select></div><div class="table-scroll"><table><thead><tr><th>Order</th><th>{{tx('អតិថិជន','Customer')}}</th><th>Courier</th><th>Tracking no.</th><th>{{tx('ថ្លៃដឹក','Delivery fee')}}</th><th>COD</th><th>{{tx('ស្ថានភាព','Status')}}</th><th></th></tr></thead><tbody>@for(o of deliveries.slice(0,20);track o.id){<tr><td class="strong">{{o.id}}</td><td>{{o.customer}}</td><td><select><option>J&T Express</option><option>VET Express</option><option>Grab</option></select></td><td><input class="inline-field" [value]="o.tracking||'KH650010'"></td><td>$2.00</td><td>{{money(o.total)}}</td><td><span class="badge" [class]="'badge '+o.status.toLowerCase()">{{o.status}}</span></td><td><button class="text-link" (click)="print()">Packing slip</button></td></tr>}</tbody></table></div></div>}
-      @if(page()==='reports'){@let sold=store.orders().filter(o=>o.status!=='Cancelled');<div class="page-heading"><div><h1>{{tx('របាយការណ៍','Reports')}}</h1><p class="muted">{{tx('ការលក់ ប្រាក់ចំណេញ វគ្គ Live និងបុគ្គលិក','Sales, profit, live sessions and staff')}}</p></div><div class="row-actions"><button class="btn outline" (click)="downloadCsv()">⇩ Excel / CSV</button><button class="btn primary" (click)="print()">⇩ PDF</button></div></div><div class="toolbar panel report-toolbar"><label>{{tx('ពី','From')}} <input type="date" value="2026-12-01"></label><label>{{tx('ដល់','To')}} <input type="date" value="2026-12-25"></label><select><option>{{tx('គ្រប់ឆានែល','All channels')}}</option><option>POS</option><option>Facebook Live</option></select><button class="btn outline">{{tx('អនុវត្តតម្រង','Apply filters')}}</button></div><div class="stats-grid"><article class="stat-card"><span>{{tx('ការលក់សរុប','Total sales')}}</span><b>{{money(sold.reduce((s,o)=>s+o.total,0))}}</b><small>{{tx('ប្រតិបត្តិការសម្រេច','Completed transactions')}}</small></article><article class="stat-card"><span>{{tx('ប្រាក់ចំណេញប្រមាណ','Estimated profit')}}</span><b>{{money(sold.reduce((s,o)=>s+o.total*.42,0))}}</b><small>{{tx('Margin ៤២%','Margin 42%')}}</small></article><article class="stat-card"><span>{{tx('ចំនួន order','Order count')}}</span><b>{{sold.length}}</b><small>{{tx('ក្នុងរយៈពេលនេះ','For this period')}}</small></article><article class="stat-card"><span>{{tx('តម្លៃ order មធ្យម','Average order value')}}</span><b>{{money(sold.length?sold.reduce((s,o)=>s+o.total,0)/sold.length:0)}}</b><small>{{tx('ក្នុងមួយ order','Per order')}}</small></article></div><div class="content-grid"><article class="panel"><div class="panel-heading"><h2>{{tx('លទ្ធផលតាមវគ្គ Live','Live session results')}}</h2><span class="muted">សរុបការលក់ {{money(store.sessions().reduce((s,x)=>s+x.sales,0))}}</span></div>@for(s of store.sessions();track s.id){<div class="report-row"><div class="report-icon">◉</div><div><b>{{s.title}}</b><small>{{s.orders}} orders · {{s.viewers}} viewers</small></div><strong>{{money(s.sales)}}</strong></div>}</article><article class="panel"><div class="panel-heading"><h2>{{tx('តាមបុគ្គលិក','By staff')}}</h2></div>@for(name of ['Sokha Chan','Dara Kim','Sreyneang Lim'];track name){<div class="staff-row"><span class="avatar customer-avatar">{{name.slice(0,1)}}</span><div><b>{{name}}</b><small>Cashier · {{16-name.length%5}} sales</small></div><strong>{{money(420-name.length*7)}}</strong></div>}</article></div>}
-      @if(page()==='settings'){@let currentRate=store.rate();<div class="page-heading"><div><h1>{{tx('ការកំណត់','Settings')}}</h1><p class="muted">{{tx('ព័ត៌មានហាង រូបិយប័ណ្ណ ភាសា និងគណនី','Shop details, currency, language and users')}}</p></div><button class="btn primary" (click)="flash('បានរក្សាទុកការកំណត់')">{{tx('រក្សាទុកការផ្លាស់ប្តូរ','Save changes')}}</button></div><div class="settings-grid"><section class="panel settings-section"><div class="panel-heading"><div><h2>{{tx('ព័ត៌មានហាង','Shop details')}}</h2><p class="muted">{{tx('បង្ហាញលើវិក្កយបត្រ និងបង្កាន់ដៃ','Shown on invoices and receipts')}}</p></div><span class="settings-icon">⌂</span></div><div class="form-grid"><label>{{tx('ឈ្មោះហាង','Shop name')}}<input value="Sovann Fashion Boutique"></label><label>{{tx('លេខទូរស័ព្ទ','Phone number')}}<input value="+855 12 345 678"></label><label class="wide">{{tx('អាសយដ្ឋាន','Address')}}<input value="Street 240, Phnom Penh, Cambodia"></label><label>{{tx('លេខ TIN','TIN')}}<input value="KHM-2026-00428"></label><label>{{tx('លេខទទួល KHQR','KHQR account number')}}<input value="012345678"></label></div></section><section class="panel settings-section"><div class="panel-heading"><div><h2>{{tx('រូបិយប័ណ្ណ & ភាសា','Currency and language')}}</h2><p class="muted">{{tx('កំណត់រូបិយប័ណ្ណលំនាំដើម និងអត្រាប្តូរ','Set default currency and exchange rate')}}</p></div><span class="settings-icon">៛</span></div><div class="form-grid"><label>{{tx('រូបិយប័ណ្ណ','Currency')}}<select [ngModel]="currency()" (ngModelChange)="currency.set($event)"><option>USD</option><option>KHR</option></select></label><label>{{tx('អត្រាប្តូរ (1 USD = KHR)','Exchange rate (1 USD = KHR)')}}<input type="number" [ngModel]="currentRate" (ngModelChange)="store.updateRate(+$event)"></label><label>{{tx('ភាសាលំនាំដើម','Default language')}}<select [ngModel]="lang()" (ngModelChange)="lang.set($event)"><option value="km">Khmer</option><option value="en">English</option></select></label></div></section><section class="panel settings-section"><div class="panel-heading"><div><h2>{{tx('អ្នកប្រើប្រាស់ & តួនាទី','Users and roles')}}</h2><p class="muted">{{tx('គ្រប់គ្រងសិទ្ធិចូលប្រើ','Manage access permissions')}}</p></div><button class="mini-action" (click)="flash('បានបង្កើតអ្នកប្រើសាកល្បង')">＋ {{tx('បន្ថែម','Add')}}</button></div>@for(u of [{name:'Sokha Chan',role:'Admin'},{name:'Dara Kim',role:'Cashier'},{name:'Sreyneang Lim',role:'Live Seller'},{name:'Vicheka Sok',role:'Packer'}];track u.name){<div class="staff-row"><span class="avatar customer-avatar">{{u.name.slice(0,1)}}</span><div><b>{{u.name}}</b><small>{{u.name.toLowerCase().replace(' ','.')}}@demo.shop</small></div><select [ngModel]="u.role" (ngModelChange)="u.role=$event"><option>Admin</option><option>Cashier</option><option>Live Seller</option><option>Packer</option></select></div>}</section><section class="panel settings-section"><div class="panel-heading"><div><h2>{{tx('ទិន្នន័យសាកល្បង','Demo data')}}</h2><p class="muted">{{tx('រក្សាទុកក្នុង localStorage លើឧបករណ៍នេះ','Saved in this browser localStorage')}}</p></div><span class="settings-icon">◌</span></div><p class="muted reset-copy">{{tx('កំណត់ផលិតផល ការបញ្ជាទិញ និងការកំណត់ត្រឡប់ទៅទិន្នន័យដើម។','Restore products, orders and settings to their initial demo values.')}}</p><button class="btn danger" (click)="reset()">{{tx('↻ កំណត់ទិន្នន័យសាកល្បងឡើងវិញ','↻ Reset demo data')}}</button></section></div>}
+      @if (page() === 'orders') {
+        @let all = store.orders();
+        <div class="page-heading">
+          <div>
+            <h1>{{ tx('ការបញ្ជាទិញ', 'Orders') }}</h1>
+            <p class="muted">
+              {{ tx('គ្រប់គ្រងការលក់ POS និង Facebook Live', 'Manage POS and Facebook Live sales') }}
+            </p>
+          </div>
+          <button class="btn primary" (click)="goto('pos')">
+            {{ tx('＋ បង្កើតការលក់', '＋ New sale') }}
+          </button>
+        </div>
+        <div class="panel table-panel">
+          <div class="toolbar">
+            <div class="search compact">
+              <span>⌕</span><input [placeholder]="tx('ស្វែងរកការបញ្ជាទិញ...', 'Search orders...')" />
+            </div>
+            <select>
+              <option>{{ tx('ស្ថានភាពទាំងអស់', 'All statuses') }}</option>
+              <option>Pending</option>
+              <option>Paid</option>
+              <option>Packed</option></select
+            ><select>
+              <option>{{ tx('ឆានែលទាំងអស់', 'All channels') }}</option>
+              <option>POS</option>
+              <option>Facebook Live</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{{ tx('លេខបញ្ជាទិញ', 'Order ID') }}</th>
+                  <th>{{ tx('អតិថិជន', 'Customer') }}</th>
+                  <th>{{ tx('ថ្ងៃ', 'Day') }}</th>
+                  <th>{{ tx('ចំនួន', 'Quantity') }}</th>
+                  <th>{{ tx('ការទូទាត់', 'Payment') }}</th>
+                  <th>{{ tx('ឆានែល', 'Channel') }}</th>
+                  <th>{{ tx('ស្ថានភាព / សកម្មភាព', 'Status / actions') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (o of all; track o.id) {
+                  <tr>
+                    <td class="strong">{{ o.id }}</td>
+                    <td>{{ o.customer }}</td>
+                    <td>{{ o.date }}</td>
+                    <td class="strong">{{ money(o.total) }}</td>
+                    <td>{{ o.method }}</td>
+                    <td>{{ o.channel }}</td>
+                    <td>
+                      <select
+                        [ngModel]="o.status"
+                        (ngModelChange)="store.setOrderStatus(o.id, $event)"
+                      >
+                        <option>Pending</option>
+                        <option>Confirmed</option>
+                        <option>Paid</option>
+                        <option>Packed</option>
+                        <option>Shipped</option>
+                        <option>Delivered</option>
+                        <option>Cancelled</option>
+                        <option>Returned</option>
+                      </select>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+      @if (page() === 'products') {
+        @let ps = filteredProducts();
+        <div class="page-heading">
+          <div>
+            <h1>{{ tx('ផលិតផល', 'Products') }}</h1>
+            <p class="muted">
+              {{ tx('គ្រប់គ្រងកាតាឡុក ស្តុក និងតម្លៃ', 'Manage catalog, stock and prices') }}
+            </p>
+          </div>
+          <button class="btn primary" (click)="addProduct()">
+            {{ tx('＋ បន្ថែមផលិតផល', '＋ Add product') }}
+          </button>
+        </div>
+        <div class="panel table-panel">
+          <div class="toolbar">
+            <div class="search compact">
+              <span>⌕</span
+              ><input
+                [placeholder]="tx('ស្វែងរកផលិតផល...', 'Search products...')"
+                [ngModel]="query()"
+                (ngModelChange)="query.set($event)"
+              />
+            </div>
+            <select>
+              <option>{{ tx('គ្រប់ប្រភេទ', 'All categories') }}</option>
+              <option>Tops</option>
+              <option>Bottoms</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{{ tx('ផលិតផល', 'Products') }}</th>
+                  <th>SKU / Barcode</th>
+                  <th>Live code</th>
+                  <th>{{ tx('ប្រភេទ', 'Category') }}</th>
+                  <th>Variants</th>
+                  <th>{{ tx('ដើមទុន', 'Cost') }}</th>
+                  <th>{{ tx('តម្លៃលក់', 'Price') }}</th>
+                  <th>{{ tx('ស្តុក / កក់', 'Stock / reserved') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of ps; track p.id) {
+                  <tr>
+                    <td>
+                      <div class="table-product">
+                        <img [src]="p.image" /><b>{{ p.name }}</b>
+                      </div>
+                    </td>
+                    <td>
+                      {{ p.sku }}<small class="block">{{ p.barcode }}</small>
+                    </td>
+                    <td>
+                      <span class="code-tag">{{ p.liveCode }}</span>
+                    </td>
+                    <td>{{ p.category }}</td>
+                    <td>{{ p.variants.length }} sizes/colors</td>
+                    <td>{{ money(p.cost) }}</td>
+                    <td class="strong">{{ money(p.price) }}</td>
+                    <td>
+                      {{ p.stock }} / <span class="reserved">{{ p.reserved }} reserved</span>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+      @if (page() === 'inventory') {
+        @let low = store.products().filter((p) => p.stock - p.reserved < 10);
+        <div class="page-heading">
+          <div>
+            <h1>{{ tx('សារពើភណ្ឌ', 'Inventory') }}</h1>
+            <p class="muted">
+              {{
+                tx(
+                  'ស្តុកមានស្រាប់ ការកក់ និងប្រវត្តិចលនា',
+                  'Available stock, reservations and movement history'
+                )
+              }}
+            </p>
+          </div>
+          <button
+            class="btn primary"
+            (click)="store.adjustStock(store.products()[0].id, 10); flash('បានបញ្ចូលស្តុក 10 ឯកតា')"
+          >
+            {{ tx('＋ បញ្ចូលស្តុក', '＋ Stock in') }}
+          </button>
+        </div>
+        <div class="stats-grid inventory-stats">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>{{ tx('ផលិតផលសរុប', 'Total products') }}</span><span class="stat-icon lavender"
+                >▦</span
+              >
+            </div>
+            <b>{{ store.products().length }}</b><small>{{ tx('មុខផលិតផល', 'products') }}</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>{{ tx('ឯកតាស្តុកសរុប', 'Total stock units') }}</span><span
+                class="stat-icon blue material-symbols-rounded"
+                >inventory_2</span
+              >
+            </div>
+            <b>{{ store.products().reduce((s, p) => s + p.stock, 0) }}</b><small>{{
+              tx('ឯកតា', 'units')
+            }}</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>{{ tx('បានកក់', 'Reserved') }}</span><span class="stat-icon amber">◷</span>
+            </div>
+            <b>{{ store.products().reduce((s, p) => s + p.reserved, 0) }}</b><small>{{
+              tx('ឯកតារង់ចាំបង់', 'Units awaiting payment')
+            }}</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>{{ tx('ស្តុកទាប', 'Low stock') }}</span><span class="stat-icon rose">!</span>
+            </div>
+            <b>{{ low.length }}</b><small class="warning">{{
+              tx('តិចជាង ១០ ឯកតា', 'Below 10 units')
+            }}</small>
+          </article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>{{ tx('ការព្រមានស្តុកទាប', 'Low stock alerts') }}</h2>
+              <span class="badge returned">{{ low.length }} items</span>
+            </div>
+            @for (p of low.slice(0, 8); track p.id) {
+              <div class="stock-row">
+                <span class="stock-thumb"><img [src]="p.image" /></span>
+                <div>
+                  <b>{{ p.name }}</b><small
+                    >{{ p.sku }} · {{ p.stock - p.reserved }} available</small
+                  >
+                </div>
+                <button class="mini-action" (click)="store.adjustStock(p.id, 10)">
+                  {{ tx('បញ្ចូល +10', 'Add +10') }}
+                </button>
+              </div>
+            }
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>{{ tx('ចលនាចុងក្រោយ', 'Recent movements') }}</h2>
+            </div>
+            @for (m of store.movements().slice(0, 8); track m.id) {
+              <div class="movement-row">
+                <span class="movement-sign" [class.in]="m.qty > 0"
+                  >{{ m.qty > 0 ? '+' : '' }}{{ m.qty }}</span
+                >
+                <div>
+                  <b>{{ m.product }}</b><small>{{ m.note }} · {{ m.date }}</small>
+                </div>
+                <span>{{ m.type }}</span>
+              </div>
+            }
+          </article>
+        </div>
+      }
+      @if (page() === 'customers') {
+        @let cs = store.customers();
+        <div class="page-heading">
+          <div>
+            <h1>{{ tx('អតិថិជន', 'Customer') }}</h1>
+            <p class="muted">
+              {{ tx('បញ្ជីអតិថិជន និងប្រវត្តិការបញ្ជាទិញ', 'Customer list and order history') }}
+            </p>
+          </div>
+          <button class="btn primary" (click)="store.addCustomer(); flash('បានបន្ថែមអតិថិជន')">
+            {{ tx('＋ អតិថិជនថ្មី', '＋ New customer') }}
+          </button>
+        </div>
+        <div class="panel table-panel">
+          <div class="toolbar">
+            <div class="search compact">
+              <span>⌕</span
+              ><input [placeholder]="tx('ស្វែងរកឈ្មោះ ឬលេខទូរស័ព្ទ', 'Search name or phone')" />
+            </div>
+            <select>
+              <option>{{ tx('អតិថិជនទាំងអស់', 'All customers') }}</option>
+              <option>Blacklist</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>{{ tx('អតិថិជន', 'Customer') }}</th>
+                  <th>{{ tx('លេខទូរស័ព្ទ', 'Phone number') }}</th>
+                  <th>{{ tx('អាសយដ្ឋាន', 'Address') }}</th>
+                  <th>{{ tx('ការបញ្ជាទិញ', 'Orders') }}</th>
+                  <th>{{ tx('ចំណាយសរុប', 'Total spent') }}</th>
+                  <th>{{ tx('ស្ថានភាព', 'Status') }}</th>
+                  <th>{{ tx('សកម្មភាព', 'Actions') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (c of cs; track c.id) {
+                  <tr>
+                    <td>
+                      <div class="customer-cell">
+                        <span class="avatar customer-avatar">{{ c.name.slice(0, 1) }}</span>
+                        <div>
+                          <b>{{ c.name }}</b><small>{{ c.id }}</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>{{ c.phone }}</td>
+                    <td>{{ c.address }}</td>
+                    <td>{{ c.orders }}</td>
+                    <td class="strong">{{ money(c.orders * 26.5) }}</td>
+                    <td>
+                      <span
+                        class="badge"
+                        [class.returned]="c.blacklisted"
+                        [class.paid]="!c.blacklisted"
+                        >{{ c.blacklisted ? 'Blocked' : 'Active' }}</span
+                      >
+                    </td>
+                    <td>
+                      <button class="text-link" (click)="store.toggleCustomerBlacklist(c.id)">
+                        {{ c.blacklisted ? 'ដោះប្លុក' : 'ប្លុក' }}
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+      @if (page() === 'delivery') {
+        @let deliveries = store.orders().filter((o) => o.channel === 'Facebook Live');
+        <div class="page-heading">
+          <div>
+            <h1>{{ tx('ការដឹកជញ្ជូន', 'Delivery') }}</h1>
+            <p class="muted">
+              {{
+                tx(
+                  'រៀបចំ parcel, courier, COD និងលេខតាមដាន',
+                  'Manage parcels, courier, COD and tracking'
+                )
+              }}
+            </p>
+          </div>
+          <button
+            class="btn primary"
+            (click)="store.packPaidOrders(); flash('បានរៀបចំ packing slips')"
+          >
+            {{ tx('▤ បង្កើត packing slips', '▤ Create packing slips') }}
+          </button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>{{ tx('ត្រូវវេចខ្ចប់', 'To pack') }}</span><b>12</b><small>parcel</small>
+          </article>
+          <article class="stat-card">
+            <span>{{ tx('កំពុងដឹក', 'In transit') }}</span><b>08</b><small>parcel</small>
+          </article>
+          <article class="stat-card">
+            <span>{{ tx('COD រង់ចាំ', 'COD pending') }}</span><b>{{ money(386.5) }}</b
+            ><small>{{ tx('ការប្រមូលប្រាក់', 'Collections') }}</small>
+          </article>
+          <article class="stat-card">
+            <span>{{ tx('បានដឹកថ្ងៃនេះ', 'Delivered today') }}</span><b>16</b
+            ><small class="positive">{{ tx('ជោគជ័យ', 'Successful') }}</small>
+          </article>
+        </div>
+        <div class="panel table-panel">
+          <div class="panel-heading">
+            <h2>{{ tx('កញ្ចប់ និង COD', 'Parcels and COD') }}</h2>
+            <select>
+              <option>{{ tx('Courier ទាំងអស់', 'All couriers') }}</option>
+              <option>J&T Express</option>
+              <option>VET Express</option>
+              <option>Grab</option>
+            </select>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>{{ tx('អតិថិជន', 'Customer') }}</th>
+                  <th>Courier</th>
+                  <th>Tracking no.</th>
+                  <th>{{ tx('ថ្លៃដឹក', 'Delivery fee') }}</th>
+                  <th>COD</th>
+                  <th>{{ tx('ស្ថានភាព', 'Status') }}</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (o of deliveries.slice(0, 20); track o.id) {
+                  <tr>
+                    <td class="strong">{{ o.id }}</td>
+                    <td>{{ o.customer }}</td>
+                    <td>
+                      <select>
+                        <option>J&T Express</option>
+                        <option>VET Express</option>
+                        <option>Grab</option>
+                      </select>
+                    </td>
+                    <td><input class="inline-field" [value]="o.tracking || 'KH650010'" /></td>
+                    <td>$2.00</td>
+                    <td>{{ money(o.total) }}</td>
+                    <td>
+                      <span class="badge" [class]="'badge ' + o.status.toLowerCase()">{{
+                        o.status
+                      }}</span>
+                    </td>
+                    <td><button class="text-link" (click)="print()">Packing slip</button></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+      @if (page() === 'reports') {
+        @let sold = store.orders().filter((o) => o.status !== 'Cancelled');
+        <div class="page-heading">
+          <div>
+            <h1>{{ tx('របាយការណ៍', 'Reports') }}</h1>
+            <p class="muted">
+              {{ tx('ការលក់ ប្រាក់ចំណេញ វគ្គ Live និងបុគ្គលិក', 'Sales, profit, live sessions and staff') }}
+            </p>
+          </div>
+          <div class="row-actions">
+            <button class="btn outline" (click)="downloadCsv()">⇩ Excel / CSV</button
+            ><button class="btn primary" (click)="print()">⇩ PDF</button>
+          </div>
+        </div>
+        <div class="toolbar panel report-toolbar">
+          <label>{{ tx('ពី', 'From') }} <input type="date" value="2026-12-01" /></label
+          ><label>{{ tx('ដល់', 'To') }} <input type="date" value="2026-12-25" /></label
+          ><select>
+            <option>{{ tx('គ្រប់ឆានែល', 'All channels') }}</option>
+            <option>POS</option>
+            <option>Facebook Live</option></select
+          ><button class="btn outline">{{ tx('អនុវត្តតម្រង', 'Apply filters') }}</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>{{ tx('ការលក់សរុប', 'Total sales') }}</span><b>{{
+              money(sold.reduce((s, o) => s + o.total, 0))
+            }}</b
+            ><small>{{ tx('ប្រតិបត្តិការសម្រេច', 'Completed transactions') }}</small>
+          </article>
+          <article class="stat-card">
+            <span>{{ tx('ប្រាក់ចំណេញប្រមាណ', 'Estimated profit') }}</span><b>{{
+              money(sold.reduce((s, o) => s + o.total * 0.42, 0))
+            }}</b
+            ><small>{{ tx('Margin ៤២%', 'Margin 42%') }}</small>
+          </article>
+          <article class="stat-card">
+            <span>{{ tx('ចំនួន order', 'Order count') }}</span><b>{{ sold.length }}</b
+            ><small>{{ tx('ក្នុងរយៈពេលនេះ', 'For this period') }}</small>
+          </article>
+          <article class="stat-card">
+            <span>{{ tx('តម្លៃ order មធ្យម', 'Average order value') }}</span><b>{{
+              money(sold.length ? sold.reduce((s, o) => s + o.total, 0) / sold.length : 0)
+            }}</b
+            ><small>{{ tx('ក្នុងមួយ order', 'Per order') }}</small>
+          </article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>{{ tx('លទ្ធផលតាមវគ្គ Live', 'Live session results') }}</h2>
+              <span class="muted"
+                >សរុបការលក់ {{ money(store.sessions().reduce((s, x) => s + x.sales, 0)) }}</span
+              >
+            </div>
+            @for (s of store.sessions(); track s.id) {
+              <div class="report-row">
+                <div class="report-icon">◉</div>
+                <div>
+                  <b>{{ s.title }}</b><small>{{ s.orders }} orders · {{ s.viewers }} viewers</small>
+                </div>
+                <strong>{{ money(s.sales) }}</strong>
+              </div>
+            }
+          </article>
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>{{ tx('តាមបុគ្គលិក', 'By staff') }}</h2>
+            </div>
+            @for (name of ['Sokha Chan', 'Dara Kim', 'Sreyneang Lim']; track name) {
+              <div class="staff-row">
+                <span class="avatar customer-avatar">{{ name.slice(0, 1) }}</span>
+                <div>
+                  <b>{{ name }}</b><small>Cashier · {{ 16 - (name.length % 5) }} sales</small>
+                </div>
+                <strong>{{ money(420 - name.length * 7) }}</strong>
+              </div>
+            }
+          </article>
+        </div>
+      }
+      @if (page() === 'settings') {
+        @let currentRate = store.rate();
+        <div class="page-heading">
+          <div>
+            <h1>{{ tx('ការកំណត់', 'Settings') }}</h1>
+            <p class="muted">
+              {{ tx('ព័ត៌មានហាង រូបិយប័ណ្ណ ភាសា និងគណនី', 'Shop details, currency, language and users') }}
+            </p>
+          </div>
+          <button class="btn primary" (click)="flash('បានរក្សាទុកការកំណត់')">
+            {{ tx('រក្សាទុកការផ្លាស់ប្តូរ', 'Save changes') }}
+          </button>
+        </div>
+        <div class="settings-grid">
+          <section class="panel settings-section">
+            <div class="panel-heading">
+              <div>
+                <h2>{{ tx('ព័ត៌មានហាង', 'Shop details') }}</h2>
+                <p class="muted">
+                  {{ tx('បង្ហាញលើវិក្កយបត្រ និងបង្កាន់ដៃ', 'Shown on invoices and receipts') }}
+                </p>
+              </div>
+              <span class="settings-icon">⌂</span>
+            </div>
+            <div class="form-grid">
+              <label
+                >{{ tx('ឈ្មោះហាង', 'Shop name') }}<input value="Sovann Fashion Boutique" /></label
+              ><label>{{ tx('លេខទូរស័ព្ទ', 'Phone number') }}<input value="+855 12 345 678" /></label
+              ><label class="wide"
+                >{{ tx('អាសយដ្ឋាន', 'Address')
+                }}<input value="Street 240, Phnom Penh, Cambodia" /></label
+              ><label>{{ tx('លេខ TIN', 'TIN') }}<input value="KHM-2026-00428" /></label
+              ><label
+                >{{ tx('លេខទទួល KHQR', 'KHQR account number') }}<input value="012345678"
+              /></label>
+            </div>
+          </section>
+          <section class="panel settings-section">
+            <div class="panel-heading">
+              <div>
+                <h2>{{ tx('រូបិយប័ណ្ណ & ភាសា', 'Currency and language') }}</h2>
+                <p class="muted">
+                  {{ tx('កំណត់រូបិយប័ណ្ណលំនាំដើម និងអត្រាប្តូរ', 'Set default currency and exchange rate') }}
+                </p>
+              </div>
+              <span class="settings-icon">៛</span>
+            </div>
+            <div class="form-grid">
+              <label
+                >{{ tx('រូបិយប័ណ្ណ', 'Currency')
+                }}<select [ngModel]="currency()" (ngModelChange)="currency.set($event)">
+                  <option>USD</option>
+                  <option>KHR</option>
+                </select></label
+              ><label
+                >{{ tx('អត្រាប្តូរ (1 USD = KHR)', 'Exchange rate (1 USD = KHR)')
+                }}<input
+                  type="number"
+                  [ngModel]="currentRate"
+                  (ngModelChange)="store.updateRate(+$event)" /></label
+              ><label
+                >{{ tx('ភាសាលំនាំដើម', 'Default language')
+                }}<select [ngModel]="lang()" (ngModelChange)="lang.set($event)">
+                  <option value="km">Khmer</option>
+                  <option value="en">English</option>
+                </select></label
+              >
+            </div>
+          </section>
+          <section class="panel settings-section">
+            <div class="panel-heading">
+              <div>
+                <h2>{{ tx('អ្នកប្រើប្រាស់ & តួនាទី', 'Users and roles') }}</h2>
+                <p class="muted">{{ tx('គ្រប់គ្រងសិទ្ធិចូលប្រើ', 'Manage access permissions') }}</p>
+              </div>
+              <button class="mini-action" (click)="flash('បានបង្កើតអ្នកប្រើសាកល្បង')">
+                ＋ {{ tx('បន្ថែម', 'Add') }}
+              </button>
+            </div>
+            @for (
+              u of [
+                { name: 'Sokha Chan', role: 'Admin' },
+                { name: 'Dara Kim', role: 'Cashier' },
+                { name: 'Sreyneang Lim', role: 'Live Seller' },
+                { name: 'Vicheka Sok', role: 'Packer' },
+              ];
+              track u.name
+            ) {
+              <div class="staff-row">
+                <span class="avatar customer-avatar">{{ u.name.slice(0, 1) }}</span>
+                <div>
+                  <b>{{ u.name }}</b><small
+                    >{{ u.name.toLowerCase().replace(' ', '.') }}@demo.shop</small
+                  >
+                </div>
+                <select [ngModel]="u.role" (ngModelChange)="u.role = $event">
+                  <option>Admin</option>
+                  <option>Cashier</option>
+                  <option>Live Seller</option>
+                  <option>Packer</option>
+                </select>
+              </div>
+            }
+          </section>
+          <section class="panel settings-section">
+            <div class="panel-heading">
+              <div>
+                <h2>{{ tx('ទិន្នន័យសាកល្បង', 'Demo data') }}</h2>
+                <p class="muted">
+                  {{
+                    tx('រក្សាទុកក្នុង localStorage លើឧបករណ៍នេះ', 'Saved in this browser localStorage')
+                  }}
+                </p>
+              </div>
+              <span class="settings-icon">◌</span>
+            </div>
+            <p class="muted reset-copy">
+              {{
+                tx(
+                  'កំណត់ផលិតផល ការបញ្ជាទិញ និងការកំណត់ត្រឡប់ទៅទិន្នន័យដើម។',
+                  'Restore products, orders and settings to their initial demo values.'
+                )
+              }}
+            </p>
+            <button class="btn danger" (click)="reset()">
+              {{ tx('↻ កំណត់ទិន្នន័យសាកល្បងឡើងវិញ', '↻ Reset demo data') }}
+            </button>
+          </section>
+        </div>
+      }
     </section>
   </main>
-  @if(toast()){<div class="toast">✓ &nbsp;{{toast()}}</div>}
+  @if (toast()) {
+    <div class="toast">✓ &nbsp;{{ toast() }}</div>
+  }
 </div>

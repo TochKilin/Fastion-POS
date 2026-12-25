@@ -5,13 +5,18 @@ import { UserRole } from './core/auth/auth.service';
 const allRoles: UserRole[] = ['Admin', 'Cashier', 'Live Seller', 'Packer'];
 const workspace = (page: string, roles: UserRole[] = allRoles) => ({
   path: page,
-  loadComponent: () => import('./features/workspace/workspace.component').then(module => module.WorkspaceComponent),
+  loadComponent: () =>
+    import('./features/workspace/workspace.component').then((module) => module.WorkspaceComponent),
   canActivate: [authGuard, roleGuard],
   data: { page, roles },
 });
 
 export const routes: Routes = [
-  { path: 'login', loadComponent: () => import('./features/auth/login.component').then(module => module.LoginComponent) },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/auth/login.component').then((module) => module.LoginComponent),
+  },
   workspace('dashboard'),
   workspace('pos', ['Admin', 'Cashier']),
   workspace('live', ['Admin', 'Live Seller']),

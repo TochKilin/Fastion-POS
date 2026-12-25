@@ -5,7 +5,10 @@ import { calculateTotal } from './totals';
 
 describe('Live order parsing', () => {
   let store: DemoStore;
-  beforeEach(() => { localStorage.clear(); store = new DemoStore(); });
+  beforeEach(() => {
+    localStorage.clear();
+    store = new DemoStore();
+  });
 
   it('parses code, size and quantity with extra spaces', () => {
     const result = parseLiveComment('  A01   M   2 ', store.products());
@@ -34,7 +37,7 @@ describe('Stock reservation', () => {
     const parsed = parseLiveComment('A01 M 2', store.products());
     const product = parsed.product!;
     expect(store.reserve(product.id, parsed.size, parsed.color, 2, 'A01 M 2')).toContain('បានកក់');
-    expect(store.products().find(p => p.id === product.id)?.reserved).toBe(2);
+    expect(store.products().find((p) => p.id === product.id)?.reserved).toBe(2);
     expect(store.reserve(product.id, parsed.size, parsed.color, 2, 'A01 M 2')).toContain('រួចហើយ');
   });
 
@@ -42,13 +45,23 @@ describe('Stock reservation', () => {
     const store = new DemoStore();
     const product = store.products()[0];
     const variant = product.variants[0];
-    expect(store.reserve(product.id, variant.size, variant.color.toLowerCase(), 999, 'large request')).toContain('មិនគ្រប់គ្រាន់');
+    expect(
+      store.reserve(product.id, variant.size, variant.color.toLowerCase(), 999, 'large request'),
+    ).toContain('មិនគ្រប់គ្រាន់');
   });
 });
 
 describe('Order totals', () => {
   it('calculates line quantities and discount without going below zero', () => {
-    expect(calculateTotal([{ price: 12.5, quantity: 2 }, { price: 8, quantity: 1 }], 5)).toBe(28);
+    expect(
+      calculateTotal(
+        [
+          { price: 12.5, quantity: 2 },
+          { price: 8, quantity: 1 },
+        ],
+        5,
+      ),
+    ).toBe(28);
     expect(calculateTotal([{ price: 10, quantity: 1 }], 25)).toBe(0);
   });
 });

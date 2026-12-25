@@ -1,7 +1,11 @@
 import { Injectable, computed, signal } from '@angular/core';
 
 export type UserRole = 'Admin' | 'Cashier' | 'Live Seller' | 'Packer';
-export interface DemoUser { name: string; email: string; role: UserRole; }
+export interface DemoUser {
+  name: string;
+  email: string;
+  role: UserRole;
+}
 
 const USERS: DemoUser[] = [
   { name: 'Sokha Chan', email: 'admin@demo.shop', role: 'Admin' },
@@ -19,7 +23,7 @@ export class AuthService {
   readonly demoUsers = USERS;
 
   login(name: string, password: string): boolean {
-    const user = USERS.find(candidate => candidate.name === name);
+    const user = USERS.find((candidate) => candidate.name === name);
     if (!user || (password.length > 0 && password !== 'demo123')) return false;
     this.currentUser.set(user);
     sessionStorage.setItem('sovann-demo-user', JSON.stringify(user));
@@ -36,7 +40,7 @@ export class AuthService {
       const value = sessionStorage.getItem('sovann-demo-user');
       if (!value) return null;
       const saved = JSON.parse(value) as DemoUser;
-      return USERS.find(user => user.email === saved.email) ?? null;
+      return USERS.find((user) => user.email === saved.email) ?? null;
     } catch {
       return null;
     }
