@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap');
 * {
   box-sizing: border-box;
 }
@@ -6,7 +6,7 @@ html,
 body {
   margin: 0;
   min-height: 100%;
-  font-family: 'Battambang', 'Inter', sans-serif;
+  font-family: 'Kantumruy Pro', 'Inter', sans-serif;
   background: #f7f7fb;
 }
 button,
@@ -73,7 +73,10 @@ select:focus-visible {
   color: white;
   display: grid;
   place-items: center;
-  font: 700 27px Georgia;
+  font:
+    700 27px 'Kantumruy Pro',
+    'Inter',
+    sans-serif;
   box-shadow: 0 8px 18px #6252d536;
 }
 .login-card > .eyebrow {
@@ -262,4 +265,19 @@ select:focus-visible {
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
 }
- .stat-icon.lavender{background:#6B62C9!important;color:#fff!important}.stat-icon.blue{background:#3F7FB6!important;color:#fff!important}.stat-icon.amber{background:#C68A2D!important;color:#fff!important}.stat-icon.rose{background:#D45767!important;color:#fff!important}
+.stat-icon.lavender {
+  background: #6b62c9 !important;
+  color: #fff !important;
+}
+.stat-icon.blue {
+  background: #3f7fb6 !important;
+  color: #fff !important;
+}
+.stat-icon.amber {
+  background: #c68a2d !important;
+  color: #fff !important;
+}
+.stat-icon.rose {
+  background: #d45767 !important;
+  color: #fff !important;
+}

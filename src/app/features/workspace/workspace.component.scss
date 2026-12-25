@@ -851,7 +851,10 @@ th {
   display: grid;
   place-items: center;
   color: #fff;
-  font: 700 63px Georgia;
+  font:
+    700 63px 'Kantumruy Pro',
+    'Inter',
+    sans-serif;
   background: linear-gradient(140deg, #b89d8d, #483d5b);
   box-shadow: 0 0 70px #b499c34c;
 }
