@@ -418,7 +418,11 @@
             <div class="comment-stream">
               @for (c of store.sessionComments().slice(-5).reverse(); track $index) {
                 <div class="comment">
-                  <div class="avatar comment-avatar">{{ c.slice(0, 1) }}</div>
+                  <img
+                    class="avatar comment-avatar profile-avatar"
+                    [src]="commentAvatar($index)"
+                    alt="Commenter profile"
+                  />
                   <div>
                     <b>{{
                       ['Srey Mom', 'Dara Shop', 'Chantha P.', 'Sokha N.', 'Malis'][$index % 5]

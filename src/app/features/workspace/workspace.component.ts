@@ -49,6 +49,13 @@ export class WorkspaceComponent {
   readonly profileImage = computed(() =>
     this.role() === 'Cashier' ? 'assets/profiles/profile-2.jpg' : 'assets/profiles/profile.jpg',
   );
+  readonly commentProfileImages = [
+    'assets/profiles/profile.jpg',
+    'assets/profiles/profile-2.jpg',
+    'assets/products/product-photo-2.jpg',
+    'assets/products/product-photo-3.jpg',
+    'assets/products/product-photo-5.jpg',
+  ];
   readonly authenticated = signal(true);
   readonly filteredProducts = computed(() =>
     this.store
@@ -103,6 +110,9 @@ export class WorkspaceComponent {
   }
   tx(khmer: string, english: string): string {
     return this.lang() === 'km' ? khmer : english;
+  }
+  commentAvatar(index: number): string {
+    return this.commentProfileImages[index % this.commentProfileImages.length];
   }
   money(v: number): string {
     return this.currency() === 'USD'
