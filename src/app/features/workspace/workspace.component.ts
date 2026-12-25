@@ -46,6 +46,9 @@ export class WorkspaceComponent {
   readonly isLive = signal(true);
   readonly speed = signal(1);
   readonly role = this.auth.role;
+  readonly profileImage = computed(() =>
+    this.role() === 'Cashier' ? 'assets/profiles/profile-2.jpg' : 'assets/profiles/profile.jpg',
+  );
   readonly authenticated = signal(true);
   readonly filteredProducts = computed(() =>
     this.store

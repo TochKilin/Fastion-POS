@@ -18,7 +18,7 @@
       }
     </nav>
     <div class="sidebar-foot">
-      <img class="avatar profile-avatar" src="assets/profiles/profile.jpg" alt="Staff profile" />
+      <img class="avatar profile-avatar" [src]="profileImage()" alt="Staff profile" />
       <div class="user-copy">
         <b>{{ role() }}</b><small>staff@demo.shop</small>
       </div>
@@ -46,7 +46,7 @@
         </button>
         <img
           class="avatar small-avatar profile-avatar"
-          src="assets/profiles/profile.jpg"
+          [src]="profileImage()"
           alt="Staff profile"
         />
         <select aria-label="Language" [ngModel]="lang()" (ngModelChange)="lang.set($event)">
