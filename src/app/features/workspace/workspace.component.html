@@ -18,7 +18,7 @@
       }
     </nav>
     <div class="sidebar-foot">
-      <div class="avatar">{{ role().slice(0, 1) }}</div>
+      <img class="avatar profile-avatar" src="assets/profiles/profile.jpg" alt="Staff profile" />
       <div class="user-copy">
         <b>{{ role() }}</b><small>staff@demo.shop</small>
       </div>
@@ -44,7 +44,11 @@
             /></svg
           ><i></i>
         </button>
-        <div class="avatar small-avatar">S</div>
+        <img
+          class="avatar small-avatar profile-avatar"
+          src="assets/profiles/profile.jpg"
+          alt="Staff profile"
+        />
         <select aria-label="Language" [ngModel]="lang()" (ngModelChange)="lang.set($event)">
           <option value="km">Khmer</option>
           <option value="en">English</option>
