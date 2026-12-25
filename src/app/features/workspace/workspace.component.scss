@@ -849,8 +849,19 @@ th {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  filter: brightness(0.78);
+  object-position: center;
+  filter: blur(18px) brightness(0.58);
+  transform: scale(1.08);
+}
+.video-feature {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  z-index: 1;
+  filter: drop-shadow(0 8px 22px #09091280);
 }
 .video-shade {
   position: absolute;
