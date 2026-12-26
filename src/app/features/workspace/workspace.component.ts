@@ -6,6 +6,7 @@ import { parseLiveComment } from '../../live-parser';
 import { calculateTotal } from '../../totals';
 import { AuthService } from '../../core/auth/auth.service';
 import { PreferencesService } from '../../core/preferences.service';
+import { FacebookLiveService } from '../../core/facebook-live.service';
 
 type Page =
   | 'dashboard'
@@ -34,6 +35,7 @@ export class WorkspaceComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly auth = inject(AuthService);
   private readonly preferences = inject(PreferencesService);
+  readonly facebook = inject(FacebookLiveService);
   readonly page = signal<Page>('dashboard');
   readonly lang = this.preferences.language;
   readonly currency = this.preferences.currency;
@@ -42,6 +44,7 @@ export class WorkspaceComponent {
   readonly discount = signal(0);
   readonly tendered = signal(0);
   readonly liveInput = signal('');
+  readonly facebookLiveId = signal('');
   readonly toast = signal('');
   readonly isLive = signal(true);
   readonly speed = signal(1);
@@ -150,7 +153,7 @@ export class WorkspaceComponent {
     this.discount.set(0);
     this.flash('បានរក្សាទុកការលក់ដោយជោគជ័យ');
   }
-  parse(input = this.liveInput()): void {
+  parse(input = this.liveInput(), sourceId?: string, customerName?: string): void {
     const parsed = parseLiveComment(input, this.store.products());
     if (parsed.ok && parsed.product) {
       const result = this.store.reserve(
@@ -158,7 +161,8 @@ export class WorkspaceComponent {
         parsed.size,
         parsed.color,
         parsed.quantity,
-        input,
+        sourceId ? `facebook:${sourceId}` : input,
+        customerName,
       );
       this.flash(result);
     } else {
@@ -166,6 +170,9 @@ export class WorkspaceComponent {
       this.flash('បានបញ្ជូនទៅកាន់ការពិនិត្យដោយដៃ');
     }
     this.liveInput.set('');
+  }
+  connectFacebookLive(): void {
+    void this.facebook.connect(this.facebookLiveId());
   }
   addProduct(): void {
     this.store.addProduct();

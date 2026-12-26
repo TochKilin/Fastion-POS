@@ -373,26 +373,82 @@
             <h1>{{ tx('ការបញ្ជាទិញ Facebook Live', 'Facebook Live orders') }}</h1>
             <p class="muted">
               {{
-                tx('ការផ្សាយសាកល្បង និងការកក់ស្តុកតាមមតិយោបល់', 'Simulated stream and comment reservations')
+                tx(
+                  'ភ្ជាប់ Facebook Live ដើម្បីទទួលមតិយោបល់ និងកក់ស្តុក',
+                  'Connect a Facebook Live to receive comments and reserve stock'
+                )
               }}
             </p>
           </div>
           <span class="live-status"><i></i> {{ isLive() ? 'LIVE NOW' : 'PAUSED' }}</span>
         </div>
+        <div class="facebook-connect panel">
+          <label for="facebook-live-id">{{
+            tx('លេខសម្គាល់វីដេអូ Facebook Live', 'Facebook Live video ID')
+          }}</label>
+          <input
+            id="facebook-live-id"
+            inputmode="numeric"
+            [value]="facebookLiveId()"
+            (input)="facebookLiveId.set($any($event.target).value)"
+            [placeholder]="
+              tx(
+                'បញ្ចូលលេខ ID ពី URL របស់ Facebook Live',
+                'Paste the numeric ID from your Facebook Live URL'
+              )
+            "
+          />
+          @if (facebook.connected()) {
+            <button class="btn outline" (click)="facebook.stop()">
+              {{ tx('ផ្ដាច់', 'Disconnect') }}
+            </button>
+          } @else {
+            <button class="btn primary" (click)="connectFacebookLive()">
+              {{ tx('ភ្ជាប់មតិយោបល់', 'Connect comments') }}
+            </button>
+          }
+          @if (facebook.error()) {
+            <small class="facebook-error">{{ facebook.error() }}</small>
+          } @else if (facebook.connected()) {
+            <small class="facebook-connected">{{
+              tx(
+                'កំពុងទាញមតិយោបល់ពី Facebook រៀងរាល់ ៤ វិនាទី',
+                'Polling Facebook comments every 4 seconds'
+              )
+            }}</small>
+          } @else {
+            <small>{{
+              tx(
+                'ប្រើលេខ ID ពី URL នៃ Live ដែលកំពុងផ្សាយ',
+                'Use the video ID from the active Live post URL.'
+              )
+            }}</small>
+          }
+        </div>
         <div class="live-layout">
           <div class="panel video-panel">
             <div class="video-screen">
-              <img
-                class="video-thumbnail"
-                src="assets/products/product-photo-2.jpg"
-                alt="Fashion model presenting the latest clothing collection"
-              />
-              <div class="video-shade"></div>
-              <img
-                class="video-feature"
-                src="assets/products/product-photo-2.jpg"
-                alt="New arrivals clothing look"
-              />
+              @if (facebook.connected() && facebook.embedUrl()) {
+                <iframe
+                  class="facebook-live-embed"
+                  [src]="facebook.embedUrl()"
+                  [title]="tx('វីដេអូ Live របស់ Facebook Page', 'Facebook Page live video')"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              } @else {
+                <img
+                  class="video-thumbnail"
+                  src="assets/products/product-photo-2.jpg"
+                  alt="Fashion model presenting the latest clothing collection"
+                />
+                <div class="video-shade"></div>
+                <img
+                  class="video-feature"
+                  src="assets/products/product-photo-2.jpg"
+                  alt="New arrivals clothing look"
+                />
+              }
               <span class="video-live">● LIVE</span>
               <span class="viewer-count">
                 <span class="material-symbols-rounded" aria-hidden="true">visibility</span>
@@ -427,25 +483,56 @@
                   {{ tx('សាកល្បងបញ្ចូល: A01 M 2 · A02 black L', 'Try: A01 M 2 · A02 black L') }}
                 </p>
               </div>
-              <span class="badge pending">{{ store.sessionComments().length }} comments</span>
+              <span class="badge pending"
+                >{{
+                  facebook.connected() ? facebook.comments().length : store.sessionComments().length
+                }}
+                comments</span
+              >
             </div>
             <div class="comment-stream">
-              @for (c of store.sessionComments().slice(-5).reverse(); track $index) {
-                <div class="comment">
-                  <img
-                    class="avatar comment-avatar profile-avatar"
-                    [src]="commentAvatar($index)"
-                    alt="Commenter profile"
-                  />
-                  <div>
-                    <b>{{
-                      ['Srey Mom', 'Dara Shop', 'Chantha P.', 'Sokha N.', 'Malis'][$index % 5]
-                    }}</b><small>{{ c }}</small>
+              @if (facebook.connected()) {
+                @for (c of facebook.comments().slice(-20); track c.id) {
+                  <div class="comment">
+                    <div class="avatar comment-avatar">
+                      {{ c.author.slice(0, 1).toUpperCase() }}
+                    </div>
+                    <div>
+                      <b>{{ c.author }}</b><small>{{ c.message }}</small>
+                    </div>
+                    <button class="mini-action" (click)="parse(c.message, c.id, c.author)">
+                      {{ tx('បង្កើត order', 'Create order') }}
+                    </button>
                   </div>
-                  <button class="mini-action" (click)="parse(c)">
-                    {{ tx('បង្កើត order', 'Create order') }}
-                  </button>
-                </div>
+                }
+                @if (facebook.comments().length === 0) {
+                  <p class="muted facebook-empty">
+                    {{
+                      tx(
+                        'កំពុងរង់ចាំមតិយោបល់ពី Facebook Live…',
+                        'Waiting for comments on this Facebook Live…'
+                      )
+                    }}
+                  </p>
+                }
+              } @else {
+                @for (c of store.sessionComments().slice(-5).reverse(); track $index) {
+                  <div class="comment">
+                    <img
+                      class="avatar comment-avatar profile-avatar"
+                      [src]="commentAvatar($index)"
+                      alt="Commenter profile"
+                    />
+                    <div>
+                      <b>{{
+                        ['Srey Mom', 'Dara Shop', 'Chantha P.', 'Sokha N.', 'Malis'][$index % 5]
+                      }}</b><small>{{ c }}</small>
+                    </div>
+                    <button class="mini-action" (click)="parse(c)">
+                      {{ tx('បង្កើត order', 'Create order') }}
+                    </button>
+                  </div>
+                }
               }
             </div>
             <div class="manual-input">

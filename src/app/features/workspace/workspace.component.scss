@@ -834,6 +834,42 @@ th {
 .video-panel {
   padding: 12px;
 }
+.facebook-connect {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.facebook-connect label {
+  font-size: 10px;
+  font-weight: 650;
+  color: #4c4a5b;
+}
+.facebook-connect input {
+  flex: 1 1 260px;
+  min-width: 180px;
+  height: 35px;
+  padding: 0 10px;
+  border: 1px solid #e8e7ee;
+  border-radius: 7px;
+  color: #514f61;
+  font-size: 10px;
+}
+.facebook-connect > small {
+  flex-basis: 100%;
+  font-size: 9px;
+  color: #92909f;
+}
+.facebook-connect > .facebook-error {
+  color: #c94f58;
+}
+.facebook-connect > .facebook-connected {
+  color: #27986c;
+}
+.facebook-empty {
+  padding: 12px 0;
+}
 .video-screen {
   height: 256px;
   border-radius: 8px;
@@ -842,6 +878,14 @@ th {
   background: #171725;
   display: grid;
   place-items: center;
+}
+.facebook-live-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #171725;
 }
 .video-thumbnail {
   position: absolute;

@@ -201,6 +201,7 @@ export class DemoStore {
     color: string | undefined,
     qty: number,
     comment: string,
+    customer = 'Facebook customer',
   ): string {
     if (this.processedComments().includes(comment)) return 'មតិយោបល់នេះត្រូវបានទទួលរួចហើយ';
     const p = this.products().find((x) => x.id === id);
@@ -224,7 +225,7 @@ export class DemoStore {
     this.orders.update((o) => [
       {
         id: `ORD-${Date.now().toString().slice(-6)}`,
-        customer: 'Facebook customer',
+        customer,
         date: new Date().toISOString().slice(0, 10),
         total: p.price * qty,
         status: 'Pending',
